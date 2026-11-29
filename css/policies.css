@@ -1,0 +1,413 @@
+
+/* =================================
+   HAUTE COUTURE POLICIES
+================================= */
+
+.policies-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 7%;
+    border-bottom: 1px solid rgba(198,164,92,.18);
+}
+
+.policies-logo {
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 27px;
+    letter-spacing: 2px;
+    display: flex;
+    flex-direction: column;
+}
+
+.policies-logo span {
+    color: #c6a45c;
+    font-family: 'Inter', sans-serif;
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.policies-back {
+    color: #c6a45c;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* HERO */
+
+.policies-hero {
+    padding: 100px 8% 75px;
+    text-align: center;
+}
+
+.policies-hero > p:first-child {
+    color: #c6a45c;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.policies-hero h1 {
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(55px, 8vw, 95px);
+    margin: 25px 0;
+}
+
+.policies-hero h1 span {
+    color: #c6a45c;
+}
+
+.policies-divider {
+    width: 65px;
+    height: 1px;
+    background: #c6a45c;
+    margin: 25px auto;
+}
+
+.policies-intro {
+    max-width: 500px;
+    margin: auto;
+    color: #999;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* POLICY CONTENT */
+
+.policies-content {
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px 7% 100px;
+}
+
+.policy-heading {
+    display: flex;
+    justify-content: space-between;
+    color: #c6a45c;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(198,164,92,.3);
+}
+
+.policy-item {
+    border-bottom: 1px solid rgba(198,164,92,.25);
+}
+
+.policy-item summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 5px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.policy-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.policy-number {
+    color: #c6a45c;
+    font-size: 11px;
+}
+
+.policy-title {
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.policy-toggle {
+    margin-left: auto;
+    color: #c6a45c;
+    font-size: 25px;
+    font-weight: 300;
+    transition: transform .3s ease;
+}
+
+.policy-item[open] .policy-toggle {
+    transform: rotate(180deg);
+}
+
+/* POLICY DETAILS */
+
+.policy-body {
+    padding: 0 35px 35px;
+    animation: policyReveal .3s ease;
+}
+
+@keyframes policyReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.policy-body p,
+.policy-body li {
+    color: #aaa;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.policy-body p {
+    margin-bottom: 18px;
+}
+
+.policy-body h3 {
+    color: #c6a45c;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    margin: 28px 0 12px;
+}
+
+.policy-body h4 {
+    color: #fff;
+    font-size: 12px;
+    margin: 22px 0 10px;
+}
+
+.policy-body ul {
+    padding-left: 22px;
+    margin-bottom: 20px;
+}
+
+.policy-body li {
+    padding-left: 5px;
+    margin-bottom: 5px;
+}
+
+/* COMMITMENT */
+
+.policy-commitment {
+    margin-top: 90px;
+    padding: 65px 8%;
+    text-align: center;
+    background: #111;
+    border: 1px solid rgba(198,164,92,.2);
+}
+
+.policy-commitment > p:first-child {
+    color: #c6a45c;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.policy-commitment h2 {
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 65px);
+    margin: 25px 0;
+}
+
+.policy-commitment h2 span {
+    color: #c6a45c;
+}
+
+.policy-commitment > p:not(:first-child) {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.9;
+    max-width: 550px;
+    margin: 15px auto;
+}
+
+.policy-commitment h3 {
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 30px auto;
+}
+
+.policy-commitment a {
+    display: inline-block;
+    padding: 14px 24px;
+    border: 1px solid #c6a45c;
+    color: #c6a45c;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s ease;
+}
+
+.policy-commitment a:hover {
+    background: #c6a45c;
+    color: #111;
+}
+
+/* FOOTER */
+
+.policies-footer {
+    text-align: center;
+    padding: 45px 20px 115px;
+    border-top: 1px solid rgba(198,164,92,.2);
+}
+
+.policies-footer h2 {
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 3px;
+}
+
+.policies-footer p {
+    color: #c6a45c;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.policies-footer small {
+    display: block;
+    margin-top: 25px;
+    color: #777;
+    font-size: 9px;
+}
+
+/* BOTTOM NAVBAR */
+
+.bottom-navbar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(420px, calc(100% - 30px));
+    min-height: 65px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 8px;
+    background: rgba(15,15,15,.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(198,164,92,.35);
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.4);
+    z-index: 999;
+}
+
+.bottom-navbar .nav-link {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: rgba(255,255,255,.65);
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    transition: color .3s ease;
+}
+
+.bottom-navbar .nav-link span {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.bottom-navbar .nav-link small {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+.bottom-navbar .nav-link:hover {
+    color: #c6a45c;
+}
+
+.bottom-navbar #cartCount {
+    position: absolute;
+    top: -5px;
+    right: 12px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #c6a45c;
+    color: #111;
+    border-radius: 50px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .policies-header {
+        padding: 20px 6%;
+    }
+
+    .policies-logo {
+        font-size: 23px;
+    }
+
+    .policies-back {
+        font-size: 8px;
+    }
+
+    .policies-hero {
+        padding: 75px 7% 55px;
+    }
+
+    .policies-hero > p:first-child {
+        font-size: 8px;
+        line-height: 1.8;
+    }
+
+    .policies-content {
+        padding: 15px 6% 70px;
+    }
+
+    .policy-item summary {
+        gap: 12px;
+        padding: 23px 2px;
+    }
+
+    .policy-title {
+        font-size: 20px;
+    }
+
+    .policy-body {
+        padding: 0 10px 25px;
+    }
+
+    .policy-body p,
+    .policy-body li {
+        font-size: 11px;
+    }
+
+    .policy-commitment {
+        padding: 45px 7%;
+        margin-top: 60px;
+    }
+
+    .bottom-navbar {
+        bottom: 12px;
+        width: calc(100% - 24px);
+        min-height: 60px;
+        padding: 7px 10px;
+        border-radius: 19px;
+    }
+
+    .bottom-navbar .nav-link span {
+        font-size: 19px;
+    }
+
+    .bottom-navbar .nav-link small {
+        font-size: 8px;
+    }
+
+}
+

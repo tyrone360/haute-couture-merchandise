@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | HAUTE COUTURE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/checkout.css">
+<link rel="icon" type="image/jpeg" href="_assets/_logo/H%20C.jpeg">
+<link rel="apple-touch-icon" href="_assets/_logo/H%20C.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="checkout-page">
+
+        <header class="checkout-heading">
+            <p>HAUTE COUTURE / 2026</p>
+            <h1>YOUR <span>CHECKOUT</span></h1>
+            <div class="checkout-divider"></div>
+            <p>COMPLETE YOUR ORDER DETAILS</p>
+        </header>
+
+        <div class="checkout-layout">
+
+            <section class="checkout-form-section">
+
+                <form id="checkoutForm">
+
+                    <div class="checkout-section-heading">
+                        <span>01 / CUSTOMER INFORMATION</span>
+                        <h2>YOUR DETAILS</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fullName">FULL NAME *</label>
+                        <input type="text" id="fullName" name="fullName"
+                               placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label for="phone">PHONE NUMBER *</label>
+                            <input type="tel" id="phone" name="phone"
+                                   placeholder="e.g. 060 123 4567" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">EMAIL ADDRESS</label>
+                            <input type="email" id="email" name="email"
+                                   placeholder="you@example.com">
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-section-heading delivery-heading">
+                        <span>02 / DELIVERY</span>
+                        <h2>WHERE SHOULD WE SEND IT?</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deliveryMethod">DELIVERY METHOD *</label>
+
+                        <select id="deliveryMethod" name="deliveryMethod" required>
+                            <option value="">Select delivery method</option>
+                            <option value="PAXI">PAXI</option>
+                            <option value="The Courier Guy">The Courier Guy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="deliveryDetailsGroup" hidden>
+                        <label for="deliveryDetails" id="deliveryDetailsLabel">
+                            DELIVERY DETAILS *
+                        </label>
+
+                        <textarea id="deliveryDetails" name="deliveryDetails"
+                                  rows="4"
+                                  placeholder="Enter your delivery details"></textarea>
+
+                        <small id="deliveryHelp">
+                            Provide the details needed to arrange your delivery.
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="orderNotes">ADDITIONAL NOTES (OPTIONAL)</label>
+                        <textarea id="orderNotes" name="orderNotes"
+                                  rows="3"
+                                  placeholder="Any additional information about your order?"></textarea>
+                    </div>
+
+                    <p class="checkout-notice">
+                        Your order details will be prepared in WhatsApp.
+                        A flat delivery fee of R150 is included in your total.
+                        Payment arrangements will be confirmed before your
+                        order is finalised.
+                    </p>
+
+                    <button type="submit" class="whatsapp-checkout-btn">
+                        SEND ORDER VIA WHATSAPP
+                        <span>↗</span>
+                    </button>
+
+                    <a href="cart.html" class="back-to-cart">
+                        ← RETURN TO CART
+                    </a>
+
+                </form>
+
+            </section>
+
+            <aside class="order-summary-section">
+
+                <div class="checkout-section-heading">
+                    <span>03 / ORDER REVIEW</span>
+                    <h2>YOUR ORDER</h2>
+                </div>
+
+                <div id="checkoutItems" class="checkout-items">
+                    <!-- Products loaded from cart storage -->
+                </div>
+
+                <div class="checkout-total-line">
+                    <span>SUBTOTAL</span>
+                    <strong id="checkoutSubtotal">R0.00</strong>
+                </div>
+
+                <div class="checkout-total-line delivery-total-line">
+                    <span>DELIVERY FEE</span>
+                    <strong id="checkoutDelivery">R150.00</strong>
+                </div>
+
+                <div class="checkout-grand-total">
+                    <span>TOTAL INCLUDING DELIVERY</span>
+                    <strong id="checkoutTotal">R0.00</strong>
+                </div>
+
+                <p class="summary-small-note">
+                    Delivery is charged at a flat rate of R150 per order.
+                    Your order and payment arrangements will be confirmed
+                    through WhatsApp.
+                </p>
+
+            </aside>
+
+        </div>
+<!-- ORDER CONFIRMATION -->
+<section id="orderConfirmation" class="order-confirmation" hidden>
+
+    <div class="confirmation-icon">✓</div>
+
+    <p class="confirmation-label">HAUTE COUTURE MERCHANDISE</p>
+
+    <h2>ORDER RECEIVED</h2>
+
+    <p>
+        Thank you for choosing HAUTE COUTURE.
+        Your order request has been prepared.
+    </p>
+
+    <div class="confirmation-reference">
+        <span>ORDER REFERENCE</span>
+        <strong id="confirmationReference"></strong>
+    </div>
+
+    <div class="confirmation-total">
+        <span>ORDER TOTAL</span>
+        <strong id="confirmationTotal"></strong>
+    </div>
+
+    <p class="confirmation-status">
+        PENDING BUSINESS CONFIRMATION
+    </p>
+
+    <button type="button" id="downloadOrderPDF">
+        DOWNLOAD ORDER PDF ↓
+    </button>
+
+</section>
+    </main>
+
+    <footer class="checkout-footer">
+        <h2>HAUTE COUTURE</h2>
+        <p>COUTURE IS CULTURE</p>
+        <span>BEYOND CLOTHING. A STATEMENT OF IDENTITY.</span>
+    </footer>
+
+    <nav class="bottom-navbar">
+
+        <a href="index.html#home" class="nav-link">
+            <span>⌂</span>
+            <small>Home</small>
+        </a>
+
+        <a href="index.html#shop" class="nav-link">
+            <span>▤</span>
+            <small>Shop</small>
+        </a>
+
+        <a href="cart.html" class="nav-link">
+            <span>♧</span>
+            <small>Cart</small>
+            <b id="cartCount">0</b>
+        </a>
+
+    </nav>
+<!-- PDF GENERATION LIBRARY -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- HAUTE COUTURE CHECKOUT -->
+<script src="js/checkout.js"></script>
+
+</body>
+</html>

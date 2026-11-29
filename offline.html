@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080808">
+
+    <title>You're Offline | HAUTE COUTURE</title>
+
+    <link rel="icon" type="image/jpeg" href="_assets/_logo/H%20C.jpeg">
+
+    <style>
+        :root {
+            --black: #080808;
+            --gold: #c6a45c;
+            --white: #ffffff;
+            --grey: #a5a5a5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--black);
+            color: var(--white);
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .offline-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            isolation: isolate;
+        }
+
+        .offline-page::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background:
+                linear-gradient(
+                    rgba(0,0,0,.82),
+                    rgba(0,0,0,.92)
+                ),
+                url("_assets/_don_collection/12.jpeg")
+                center/cover no-repeat;
+        }
+
+        .offline-logo {
+            width: 95px;
+            height: 95px;
+            object-fit: cover;
+            margin-bottom: 30px;
+        }
+
+        .offline-label {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 5px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: clamp(55px, 10vw, 100px);
+            font-family: Impact, sans-serif;
+            line-height: .95;
+            margin: 25px 0;
+        }
+
+        h1 span {
+            color: var(--gold);
+        }
+
+        .offline-description {
+            max-width: 420px;
+            color: #c2c2c2;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .offline-status {
+            margin-top: 25px;
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .offline-button {
+            margin-top: 35px;
+            padding: 17px 30px;
+            border: 1px solid var(--gold);
+            background: rgba(198,164,92,.12);
+            color: var(--gold);
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .offline-button:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .offline-button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .offline-collection {
+            display: grid;
+            grid-template-columns: repeat(2, 150px);
+            gap: 15px;
+            margin-top: 55px;
+        }
+
+        .product-background {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border: 1px solid rgba(198,164,92,.35);
+        }
+
+        .product-background:first-child {
+            background-image:
+                linear-gradient(transparent, rgba(0,0,0,.7)),
+                url("_assets/_don_collection/14.jpeg");
+        }
+
+        .product-background:last-child {
+            background-image:
+                linear-gradient(transparent, rgba(0,0,0,.7)),
+                url("_assets/_iterms/Coin%20Logo%20T-shirt.jpeg");
+        }
+
+        .product-background span {
+            position: absolute;
+            bottom: 12px;
+            left: 10px;
+            right: 10px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: white;
+        }
+
+        footer {
+            margin-top: 55px;
+            color: #777;
+            font-size: 9px;
+            letter-spacing: 3px;
+        }
+
+        @media (max-width: 380px) {
+            .offline-collection {
+                grid-template-columns: repeat(2, 125px);
+            }
+
+            .product-background {
+                height: 155px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="offline-page">
+
+        <img
+            src="_assets/_logo/H%20C.jpeg"
+            class="offline-logo"
+            alt="HAUTE COUTURE logo"
+        >
+
+        <p class="offline-label">
+            HAUTE COUTURE MERCHANDISE
+        </p>
+
+        <h1>
+            YOU'RE<br>
+            <span>OFFLINE.</span>
+        </h1>
+
+        <p class="offline-description">
+            It looks like your internet connection is unavailable.
+            Your style doesn't have to stop here.
+            Reconnect to continue exploring our collections
+            and placing your order.
+        </p>
+
+        <p class="offline-status" id="offlineStatus">
+            NO CONNECTION DETECTED
+        </p>
+
+        <button
+            class="offline-button"
+            id="retryConnection"
+            onclick="checkConnection()"
+        >
+            TRY AGAIN ↗
+        </button>
+
+        <div class="offline-collection">
+
+            <div class="product-background">
+                <span>THE MAFIA</span>
+            </div>
+
+            <div class="product-background">
+                <span>COIN COLLECTION</span>
+            </div>
+
+        </div>
+
+        <footer>
+            COUTURE IS CULTURE · EST. 2023
+        </footer>
+
+    </main>
+
+    <script>
+
+        async function checkConnection() {
+
+            const button = document.getElementById("retryConnection");
+            const status = document.getElementById("offlineStatus");
+
+            button.disabled = true;
+            button.textContent = "CHECKING CONNECTION...";
+
+            if (!navigator.onLine) {
+
+                status.textContent = "NO CONNECTION DETECTED";
+                button.textContent = "STILL OFFLINE";
+                button.disabled = false;
+
+                return;
+            }
+
+            try {
+
+                const response = await fetch("./index.html", {
+                    method: "HEAD",
+                    cache: "no-store"
+                });
+
+                if (response.ok) {
+
+                    status.textContent = "CONNECTION RESTORED";
+                    button.textContent = "REOPENING STORE...";
+
+                    window.location.href = "./index.html";
+
+                } else {
+
+                    status.textContent = "CONNECTION UNAVAILABLE";
+                    button.textContent = "TRY AGAIN ↗";
+                    button.disabled = false;
+
+                }
+
+            } catch (error) {
+
+                status.textContent = "NO CONNECTION DETECTED";
+                button.textContent = "STILL OFFLINE";
+                button.disabled = false;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

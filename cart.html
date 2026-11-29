@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Cart | HAUTE COUTURE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+<link rel="icon" type="image/jpeg" href="_assets/_logo/H%20C.jpeg">
+<link rel="apple-touch-icon" href="_assets/_logo/H%20C.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+    <!-- CART SECTION -->
+
+    <main class="cart-page">
+
+        <div class="cart-heading">
+
+            <p>HAUTE COUTURE / 2026</p>
+
+            <h1>YOUR <span>CART</span></h1>
+
+            <div class="cart-divider"></div>
+
+            <span id="cartItemLabel">YOUR SELECTED PIECES</span>
+
+        </div>
+
+
+        <!-- CART PRODUCTS -->
+
+        <section id="cartItems" class="cart-items">
+
+            <!-- JavaScript displays products here -->
+
+        </section>
+
+
+        <!-- EMPTY CART -->
+
+        <section id="emptyCart" class="empty-cart" hidden>
+
+            <h2>YOUR CART IS EMPTY</h2>
+
+            <p>Your next statement piece is waiting.</p>
+
+            <a href="index.html#shop">
+                EXPLORE THE COLLECTION →
+            </a>
+
+        </section>
+
+
+      
+<section id="cartSummary" class="cart-summary">
+
+    <div class="summary-line">
+        <span>SUBTOTAL</span>
+        <strong id="cartSubtotal">R0.00</strong>
+    </div>
+
+    <p class="cart-note">
+        Delivery arrangements and final order details
+        will be confirmed when placing your order.
+    </p>
+
+    <a href="checkout.html" class="checkout-btn">
+        PROCEED TO CHECKOUT
+        <span>→</span>
+    </a>
+
+    <a href="index.html#shop" class="continue-shopping">
+        CONTINUE SHOPPING
+    </a>
+
+    <button
+        type="button"
+        class="clear-cart-btn"
+        onclick="clearCart()">
+        CLEAR ENTIRE CART
+    </button>
+
+</section>
+
+
+    </main>
+
+
+  
+<footer class="main-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+             
+            <h2>HAUTE COUTURE</h2>
+            <p>COUTURE IS CULTURE</p>
+            <span>BEYOND CLOTHING. A STATEMENT OF IDENTITY.</span>
+        </div>
+
+        <div class="footer-column">
+            <h3>EXPLORE</h3>
+            <a href="index.html#home">Home</a>
+            <a href="index.html#shop">Shop Collection</a>
+            <a href="about.html">About Us</a>
+            <a href="cart.html">Shopping Cart</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>CUSTOMER CARE</h3>
+            <a href="policies.html">Our Policies</a>
+            <a href="policies.html">Shipping & Delivery</a>
+            <a href="policies.html">Refunds & Exchanges</a>
+            <a href="about.html#contact">Contact Us</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>FOLLOW THE CULTURE</h3>
+            <a href="https://www.instagram.com/hautecouturemerchandise?evlk=NTFsbjlleHR5Z2cw" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://www.facebook.com/share/1J3fdyC7wz/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+            <a href="https://www.tiktok.com/@hautecouturemerchandise" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+            <a href="https://wa.me/27601040251" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 HAUTE COUTURE MERCHANDISE</span>
+        <span>JOHANNESBURG, SOUTH AFRICA</span>
+    </div>
+
+</footer>
+
+
+
+    <!-- BOTTOM NAVIGATION -->
+
+    <nav class="bottom-navbar">
+
+        <a href="index.html#home" class="nav-link">
+            <span>⌂</span>
+            <small>Home</small>
+        </a>
+
+        <a href="index.html#shop" class="nav-link">
+            <span>▤</span>
+            <small>Shop</small>
+        </a>
+
+        <a href="cart.html" class="nav-link active">
+            <span>♧</span>
+            <small>Cart</small>
+            <b id="cartCount">0</b>
+        </a>
+
+    </nav>
+
+
+    <script src="js/cart.js"></script>
+
+</body>
+</html>
