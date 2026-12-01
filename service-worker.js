@@ -1,5 +1,12 @@
-const CACHE_NAME = "haute-couture-v4";
+const CACHE_NAME = "haute-couture-v9";
 const FILES_TO_CACHE = [
+
+        "./fonts/BebasNeue-Regular.ttf",
+    "./fonts/Inter-Regular.ttf",
+    "./fonts/Inter-Medium.ttf",
+    "./fonts/Inter-SemiBold.ttf",
+    "./fonts/Inter-Bold.ttf",
+    "./fonts/Inter-ExtraBold.ttf",
     // MAIN PAGES
     "./",
     "./index.html",
@@ -24,6 +31,7 @@ const FILES_TO_CACHE = [
     "./js/cart.js",
     "./js/products.js",
     "./js/whatsapp.js",
+    "./js/jspdf.umd.min.js",
     "./js/checkout.js",
 
     // BRAND LOGO
@@ -48,9 +56,19 @@ const FILES_TO_CACHE = [
     "./_assets/_iterms/Hauter%20Cautore%20T-shirt.jpeg",
     "./_assets/_iterms/Istayela%20T-shirt.jpeg",
 
-    // DAWN COLLECTION
-    "./_assets/_don_collection/12.jpeg",
-    "./_assets/_don_collection/14.jpeg"
+   // DON COLLECTION
+"./_assets/_don_collection/12.jpeg",
+"./_assets/_don_collection/14.jpeg",
+"./_assets/_don_collection/discipline%20t%20shirt.jpeg",
+"./_assets/_don_collection/mindset%202%20front.jpeg",
+"./_assets/_don_collection/mindset%202%20back.jpeg",
+"./_assets/_don_collection/the%20roots%201%20front.jpeg",
+"./_assets/_don_collection/the%20roots%201%20back.jpeg",
+// DON CAPS
+"./_assets/_Caps/1-Panel%20Cap%20(Black&Gold).jpeg",
+"./_assets/_Caps/2-Panel%20Cap%20(Black&Silver).jpeg",
+"./_assets/_Caps/3-Panel%20Cap%20(White&Black).jpeg",
+"./_assets/_Caps/4-Panel%20(White&Yellow).jpeg"
 ];
 
 // ======================================
@@ -59,15 +77,30 @@ const FILES_TO_CACHE = [
 
 self.addEventListener("install", event => {
 
-    event.waitUntil(
-        caches.open(CACHE_NAME).then(cache => {
-            return cache.addAll(FILES_TO_CACHE);
-        })
-    );
+    event.waitUntil((async () => {
 
-    self.skipWaiting();
+        const cache = await caches.open(CACHE_NAME);
+
+        for (const file of FILES_TO_CACHE) {
+
+            try {
+                await cache.add(file);
+                console.log("Cached successfully:", file);
+
+            } catch (error) {
+
+                console.error("FAILED TO CACHE:", file, error);
+                throw error;
+
+            }
+
+        }
+
+        await self.skipWaiting();
+
+    })());
+
 });
-
 // ======================================
 // ACTIVATE
 // ======================================
@@ -86,7 +119,6 @@ self.addEventListener("activate", event => {
 
     self.clients.claim();
 });
-
 // ======================================
 // FETCH
 // ======================================
@@ -107,16 +139,21 @@ self.addEventListener("fetch", event => {
             // TRY INTERNET CONNECTION
             return fetch(event.request).catch(() => {
 
-                // SHOW CUSTOM OFFLINE PAGE
+                // SHOW OFFLINE PAGE FOR NAVIGATION
                 if (event.request.mode === "navigate") {
                     return caches.match("./offline.html");
                 }
 
-                return Response.error();
+                // RETURN A CLEAR 404 FOR MISSING ASSETS
+                return new Response("File unavailable offline.", {
+                    status: 503,
+                    statusText: "Service Unavailable"
+                });
 
             });
 
         })
 
     );
+
 });

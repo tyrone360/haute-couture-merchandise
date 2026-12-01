@@ -492,10 +492,10 @@
 }
 
 /* ======================================
-   DAWN COLLECTION
+   DON COLLECTION
 ====================================== */
 
-.dawn-collection {
+.don-collection {
     width: 100%;
     padding: 65px 15px;
     margin: 60px auto;
@@ -503,7 +503,7 @@
     border-top: 1px solid rgba(198,164,92,.2);
 }
 
-.dawn-editorial {
+.don-editorial {
     position: relative;
     width: 100%;
     max-width: 1100px;
@@ -513,7 +513,7 @@
     background: #111;
 }
 
-.dawn-editorial-image {
+.don-editorial-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -522,7 +522,7 @@
     filter: brightness(.55);
 }
 
-.dawn-editorial-content {
+.don-editorial-content {
     position: absolute;
     inset: 0;
     display: flex;
@@ -534,14 +534,14 @@
     pointer-events: none;
 }
 
-.dawn-editorial-content > p:first-child {
+.don-editorial-content > p:first-child {
     color: #c6a45c;
     font-size: 10px;
     letter-spacing: 4px;
     margin-bottom: 20px;
 }
 
-.dawn-editorial-content h2 {
+.don-editorial-content h2 {
     color: #fff;
     font-family: 'Bebas Neue', sans-serif;
     font-size: clamp(40px, 7vw, 80px);
@@ -549,25 +549,25 @@
     line-height: 1;
 }
 
-.dawn-editorial-content h2 span {
+.don-editorial-content h2 span {
     color: #c6a45c;
 }
 
-.dawn-divider {
+.don-divider {
     width: 65px;
     height: 1px;
     background: #c6a45c;
     margin: 25px auto;
 }
 
-.dawn-tagline {
+.don-tagline {
     color: #fff;
     font-size: 11px;
     letter-spacing: 2px;
     line-height: 1.8;
 }
 
-.dawn-editorial-content > span {
+.don-editorial-content > span {
     color: #c6a45c;
     font-size: 9px;
     letter-spacing: 3px;
@@ -577,24 +577,24 @@
 
 /* SHOPPING HEADING */
 
-.dawn-shopping {
+.don-shopping {
     width: 100%;
     max-width: 1100px;
     margin: 0 auto;
 }
 
-.dawn-shopping-heading {
+.don-shopping-heading {
     text-align: center;
     margin-bottom: 35px;
 }
 
-.dawn-shopping-heading > p:first-child {
+.don-shopping-heading > p:first-child {
     color: #c6a45c;
     font-size: 9px;
     letter-spacing: 3px;
 }
 
-.dawn-shopping-heading h2 {
+.don-shopping-heading h2 {
     color: #fff;
     font-family: 'Bebas Neue', sans-serif;
     font-size: clamp(32px, 5vw, 50px);
@@ -602,20 +602,20 @@
     margin: 12px 0;
 }
 
-.dawn-shopping-heading h2 span {
+.don-shopping-heading h2 span {
     color: #c6a45c;
 }
 
-.dawn-shopping-heading > p:last-child {
+.don-shopping-heading > p:last-child {
     color: #999;
     font-size: 10px;
     letter-spacing: 2px;
 }
 
 
-/* DAWN PRODUCT CARD */
+/* DON PRODUCT CARD */
 
-.dawn-product-card {
+.don-product-card {
     display: grid;
     grid-template-columns: 1.1fr 1fr;
     max-width: 850px;
@@ -624,14 +624,14 @@
     border: 1px solid rgba(198,164,92,.2);
 }
 
-.dawn-product-image {
+.don-product-image {
     position: relative;
     min-height: 450px;
     overflow: hidden;
     background: #1b1b1b;
 }
 
-.dawn-product-image img {
+.don-product-image img {
     width: 100%;
     height: 100%;
     min-height: 450px;
@@ -640,7 +640,7 @@
     cursor: zoom-in;
 }
 
-.dawn-product-label {
+.don-product-label {
     position: absolute;
     top: 18px;
     left: 18px;
@@ -653,13 +653,13 @@
     pointer-events: none;
 }
 
-.dawn-product-info {
+.don-product-info {
     padding: 35px;
     align-self: center;
     min-width: 0;
 }
 
-.dawn-product-info h3 {
+.don-product-info h3 {
     color: #fff;
     font-size: 22px;
     letter-spacing: 1px;
@@ -682,54 +682,54 @@
 
 @media (max-width: 700px) {
 
-    .dawn-collection {
+    .don-collection {
         padding: 40px 10px;
         margin: 35px auto;
     }
 
-    .dawn-editorial {
+    .don-editorial {
         height: 380px;
         margin-bottom: 50px;
     }
 
-    .dawn-editorial-content {
+    .don-editorial-content {
         padding: 15px;
     }
 
-    .dawn-editorial-content > p:first-child {
+    .don-editorial-content > p:first-child {
         font-size: 8px;
         letter-spacing: 2px;
     }
 
-    .dawn-editorial-content h2 {
+    .don-editorial-content h2 {
         font-size: 43px;
         letter-spacing: 2px;
     }
 
-    .dawn-tagline {
+    .don-tagline {
         font-size: 9px;
     }
 
-    .dawn-editorial-content > span {
+    .don-editorial-content > span {
         font-size: 8px;
     }
 
-    .dawn-product-card {
+    .don-product-card {
         grid-template-columns: 1fr;
     }
 
-    .dawn-product-image,
-    .dawn-product-image img {
+    .don-product-image,
+    .don-product-image img {
         min-height: 0;
         height: auto;
         aspect-ratio: 4 / 5;
     }
 
-    .dawn-product-info {
+    .don-product-info {
         padding: 22px 17px;
     }
 
-    .dawn-product-info h3 {
+    .don-product-info h3 {
         font-size: 18px;
     }
 
@@ -737,12 +737,316 @@
 
 @media (max-width: 350px) {
 
-    .dawn-editorial {
+    .don-editorial {
         height: 320px;
     }
 
-    .dawn-editorial-content h2 {
+    .don-editorial-content h2 {
         font-size: 35px;
+    }
+
+}
+
+/* ======================================
+   DON COLLECTION - NEW PRODUCTS
+====================================== */
+
+.don-category-heading {
+    text-align: center;
+    padding: 75px 20px 35px;
+}
+
+.don-category-heading > p:first-child {
+    color: #c6a45c;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.don-category-heading h2 {
+    color: #ffffff;
+    font-size: clamp(28px, 5vw, 48px);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.don-category-heading h2 span {
+    color: #c6a45c;
+}
+
+.don-category-heading > p {
+    color: #a5a5a5;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.don-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.don-product-card {
+    min-width: 0;
+    background: #101010;
+    border: 1px solid rgba(198, 164, 92, 0.15);
+    overflow: hidden;
+}
+
+.don-product-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #080808;
+}
+
+.don-product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    cursor: zoom-in;
+}
+
+.don-product-info {
+    padding: 22px 18px;
+}
+
+.don-product-info h3 {
+    color: #ffffff;
+    font-size: 19px;
+    letter-spacing: 1px;
+    margin: 10px 0;
+}
+
+.don-product-info .product-message {
+    color: #c6a45c;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.don-product-info .product-price {
+    color: #ffffff;
+    font-size: 18px;
+    margin: 12px 0 20px;
+}
+
+.don-product-colour {
+    color: #c6a45c;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 12px 0 20px;
+}
+
+.don-product-info .option-label {
+    display: block;
+    color: #a5a5a5;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 18px 0 10px;
+}
+
+.don-product-info .size-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.don-product-info .size-option {
+    min-width: 38px;
+    padding: 9px 12px;
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #555;
+    cursor: pointer;
+}
+
+.don-product-info .size-option.selected {
+    color: #080808;
+    background: #c6a45c;
+    border-color: #c6a45c;
+}
+
+.don-product-info .quantity-input {
+    width: 75px;
+    padding: 10px;
+    background: #080808;
+    color: #ffffff;
+    border: 1px solid #555;
+    margin: 5px 0 18px;
+}
+
+.don-product-info .add-cart-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #c6a45c;
+    color: #080808;
+    border: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background .3s ease;
+}
+
+.don-product-info .add-cart-btn:hover {
+    background: #ffffff;
+}
+
+
+/* ======================================
+   FRONT / BACK IMAGE NAVIGATION
+====================================== */
+
+.don-image-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(198, 164, 92, .7);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .7);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.don-image-prev {
+    left: 12px;
+}
+
+.don-image-next {
+    right: 12px;
+}
+
+.don-image-count {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    padding: 7px 10px;
+    background: rgba(0, 0, 0, .75);
+    color: #c6a45c;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* ======================================
+   DON CAPS - CLICK NAVIGATION
+====================================== */
+
+.don-cap-gallery-wrapper {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 65px;
+}
+
+.don-cap-gallery {
+    display: flex;
+    gap: 20px;
+    overflow: hidden;
+    scroll-behavior: smooth;
+}
+
+.don-cap-gallery .don-product-card {
+    flex: 0 0 calc(50% - 10px);
+    min-width: 0;
+}
+
+.don-cap-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border: 1px solid #c6a45c;
+    border-radius: 50%;
+    background: #080808;
+    color: #c6a45c;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.don-cap-nav:hover {
+    background: #c6a45c;
+    color: #080808;
+}
+
+.don-cap-prev {
+    left: 10px;
+}
+
+.don-cap-next {
+    right: 10px;
+}
+
+@media (max-width: 768px) {
+    .don-cap-gallery-wrapper {
+        padding: 15px 48px;
+    }
+
+    .don-cap-gallery .don-product-card {
+        flex-basis: 100%;
+    }
+
+    .don-cap-nav {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+
+/* ======================================
+   MOBILE RESPONSIVENESS
+====================================== */
+
+@media (max-width: 768px) {
+
+    .don-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .don-product-info {
+        padding: 15px 12px;
+    }
+
+    .don-product-info h3 {
+        font-size: 15px;
+    }
+
+    .don-product-info .product-message {
+        font-size: 9px;
+    }
+
+    .don-cap-gallery .don-product-card {
+        flex-basis: 260px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .don-product-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+    }
+
+    .don-category-heading {
+        padding-top: 55px;
+    }
+
+    .don-cap-gallery .don-product-card {
+        flex-basis: 82vw;
     }
 
 }

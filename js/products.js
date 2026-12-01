@@ -61,15 +61,93 @@ const products = [
         message: "WEALTH IS BUILT WITH INTENTION"
     },
 
-   {
-    id: 9,
-    name: "THE MAFIA",
-    image: "_assets/_don_collection/14.jpeg",
-    price: 800,
-    message: "THE MAFIA TWO-PIECE SET",
-    collection: "dawn"
-}
+ 
+    {
+        id: 9,
+        name: "THE MAFIA",
+        image: "_assets/_don_collection/14.jpeg",
+        price: 800,
+        message: "THE MAFIA TWO-PIECE SET",
+        collection: "don"
+    },
+    {
+        id: 10,
+        name: "DISCIPLINE",
+        image: "_assets/_don_collection/discipline t shirt.jpeg",
+        images: ["_assets/_don_collection/discipline t shirt.jpeg"],
+        price: 500,
+        message: "DISCIPLINE DEFINES THE JOURNEY",
+        collection: "don",
+        type: "tshirt"
+    },
+    {
+        id: 11,
+        name: "MINDSET 2",
+        image: "_assets/_don_collection/mindset 2 front.jpeg",
+        images: [
+            "_assets/_don_collection/mindset 2 front.jpeg",
+            "_assets/_don_collection/mindset 2 back.jpeg"
+        ],
+        price: 500,
+        message: "YOUR MINDSET SHAPES YOUR DIRECTION",
+        collection: "don",
+        type: "tshirt"
+    },
+    {
+        id: 12,
+        name: "THE ROOTS 1",
+        image: "_assets/_don_collection/the roots 1 front.jpeg",
+        images: [
+            "_assets/_don_collection/the roots 1 front.jpeg",
+            "_assets/_don_collection/the roots 1 back.jpeg"
+        ],
+        price: 500,
+        message: "NEVER FORGET YOUR ROOTS",
+        collection: "don",
+        type: "tshirt"
+    },
+    {
+        id: 13,
+        name: "1-PANEL CAP",
+        image: "_assets/_Caps/1-Panel Cap (Black&Gold).jpeg",
+        price: 100,
+        message: "BLACK & GOLD",
+        colour: "Black & Gold",
+        collection: "don",
+        type: "cap"
+    },
+    {
+        id: 14,
+        name: "2-PANEL CAP",
+        image: "_assets/_Caps/2-Panel Cap (Black&Silver).jpeg",
+        price: 100,
+        message: "BLACK & SILVER",
+        colour: "Black & Silver",
+        collection: "don",
+        type: "cap"
+    },
+    {
+        id: 15,
+        name: "3-PANEL CAP",
+        image: "_assets/_Caps/3-Panel Cap (White&Black).jpeg",
+        price: 100,
+        message: "WHITE & BLACK",
+        colour: "White & Black",
+        collection: "don",
+        type: "cap"
+    },
+    {
+        id: 16,
+        name: "4-PANEL CAP",
+        image: "_assets/_Caps/4-Panel (White&Yellow).jpeg",
+        price: 100,
+        message: "WHITE & YELLOW",
+        colour: "White & Yellow",
+        collection: "don",
+        type: "cap"
+    }
 ];
+
 
 
 // ======================================
@@ -83,7 +161,7 @@ function displayProducts() {
     if (!productGrid) return;
 
     const existingProducts = products.filter(
-        product => product.collection !== "dawn"
+        product => product.collection !== "don"
     );
 
     productGrid.innerHTML = existingProducts.map(product => `
@@ -174,59 +252,256 @@ function displayProducts() {
         </article>
     `).join("");
 
-    displayDawnCollection();
+    displayDonCollection();
 
 }
 
-
 // ======================================
-// DAWN COLLECTION DISPLAY
+// DON COLLECTION DISPLAY
 // ======================================
 
-function displayDawnCollection() {
+function displayDonCollection() {
 
     const productGrid = document.getElementById("productGrid");
 
     if (!productGrid) return;
 
-    if (document.getElementById("dawnCollection")) return;
+    if (document.getElementById("don-collection")) return;
 
-    const dawnProduct = products.find(
-        product => product.collection === "dawn"
+    const donProducts = products.filter(
+        product => product.collection === "don"
     );
 
-    if (!dawnProduct) return;
+    if (!donProducts.length) return;
 
-    const dawnSection = document.createElement("section");
+    const mafia = donProducts.find(product => product.id === 9);
 
-    dawnSection.id = "dawnCollection";
-    dawnSection.className = "dawn-collection";
-    dawnSection.id = "dawn-collection";
+    const tshirts = donProducts.filter(
+        product => product.type === "tshirt"
+    );
 
-    dawnSection.innerHTML = `
+    const caps = donProducts.filter(
+        product => product.type === "cap"
+    );
 
-        <!-- FIRST IMAGE: EDITORIAL DISPLAY -->
+    const donSection = document.createElement("section");
 
-        <div class="dawn-editorial">
+    donSection.id = "don-collection";
+    donSection.className = "don-collection";
+
+    // PRODUCT CARD GENERATOR
+
+    function createDonCard(product) {
+
+        const isCap = product.type === "cap";
+        const isMafia = product.id === 9;
+        const images = product.images || [product.image];
+
+        const imageGallery = `
+            <div class="don-product-image">
+
+                <img
+                    id="don-image-${product.id}"
+                    src="${product.image}"
+                    alt="${product.name}"
+                    class="product-photo"
+                    data-full-image="${product.image}"
+                    data-product-name="${product.name}"
+                    loading="lazy"
+                >
+
+                ${images.length > 1 ? `
+                    <button
+                        type="button"
+                        class="don-image-arrow don-image-prev"
+                        onclick="changeDonImage(${product.id}, -1)"
+                        aria-label="Previous image">
+                        &#10094;
+                    </button>
+
+                    <button
+                        type="button"
+                        class="don-image-arrow don-image-next"
+                        onclick="changeDonImage(${product.id}, 1)"
+                        aria-label="Next image">
+                        &#10095;
+                    </button>
+
+                    <span class="don-image-count" id="don-count-${product.id}">
+                        01 / 02
+                    </span>
+                ` : ""}
+
+                ${isMafia ? `
+                    <span class="don-product-label">
+                        NEW COLLECTION
+                    </span>
+                ` : ""}
+
+            </div>
+        `;
+
+        const colourOptions = isMafia
+            ? ["Black", "White", "Blue", "Red"]
+            : isCap
+                ? [product.colour]
+                : ["White"];
+
+        const sizeOptions = isCap
+            ? ["One Size"]
+            : ["S", "M", "L", "XL"];
+
+        const selectedSize = isCap ? "One Size" : "M";
+
+        return `
+            <article class="don-product-card ${isCap ? "don-cap-card" : ""}">
+
+                ${imageGallery}
+
+                <div class="don-product-info">
+
+                    <p class="product-message">
+                        ${product.message}
+                    </p>
+
+                    <h3>${product.name}</h3>
+
+                    <p class="product-price">
+                        R${product.price.toFixed(2)}
+                    </p>
+
+                    <select id="colour-${product.id}" hidden>
+                        ${colourOptions.map((colour, index) => `
+                            <option
+                                value="${colour}"
+                                ${index === 0 ? "selected" : ""}>
+                                ${colour}
+                            </option>
+                        `).join("")}
+                    </select>
+
+                    <select id="size-${product.id}" hidden>
+                        ${sizeOptions.map(size => `
+                            <option
+                                value="${size}"
+                                ${size === selectedSize ? "selected" : ""}>
+                                ${size}
+                            </option>
+                        `).join("")}
+                    </select>
+
+                    ${isMafia ? `
+                        <span class="option-label">SELECT COLOUR</span>
+
+                        <div class="colour-options">
+
+                            <button type="button"
+                                class="colour-option black selected"
+                                onclick="selectProductColour(9, 'Black', this)"
+                                aria-label="Black">
+                            </button>
+
+                            <button type="button"
+                                class="colour-option white"
+                                onclick="selectProductColour(9, 'White', this)"
+                                aria-label="White">
+                            </button>
+
+                            <button type="button"
+                                class="colour-option blue"
+                                onclick="selectProductColour(9, 'Blue', this)"
+                                aria-label="Blue">
+                            </button>
+
+                            <button type="button"
+                                class="colour-option red"
+                                onclick="selectProductColour(9, 'Red', this)"
+                                aria-label="Red">
+                            </button>
+
+                        </div>
+                    ` : `
+                        <span class="option-label">
+                            ${isCap ? "COLOUR" : "COLOUR"}
+                        </span>
+
+                        <p class="don-product-colour">
+                            ${colourOptions[0]}
+                        </p>
+                    `}
+
+                    ${!isCap ? `
+                        <span class="option-label">SELECT SIZE</span>
+
+                        <div class="size-options">
+
+                            ${sizeOptions.map(size => `
+                                <button
+                                    type="button"
+                                    class="size-option ${size === selectedSize ? "selected" : ""}"
+                                    onclick="selectProductSize(${product.id}, '${size}', this)">
+                                    ${size}
+                                </button>
+                            `).join("")}
+
+                        </div>
+                    ` : `
+                        <span class="option-label">SIZE</span>
+                        <p class="don-product-colour">ONE SIZE</p>
+                    `}
+
+                    <label
+                        class="option-label"
+                        for="quantity-${product.id}">
+                        QUANTITY
+                    </label>
+
+                    <input
+                        class="quantity-input"
+                        type="number"
+                        id="quantity-${product.id}"
+                        value="1"
+                        min="1"
+                        max="10"
+                    >
+
+                    <button
+                        type="button"
+                        class="add-cart-btn"
+                        onclick="addToCart(${product.id}, this)">
+                        ADD TO CART
+                    </button>
+
+                </div>
+
+            </article>
+        `;
+    }
+
+    donSection.innerHTML = `
+
+        <!-- DON EDITORIAL -->
+
+        <div class="don-editorial">
 
             <img
                 src="_assets/_don_collection/12.jpeg"
-                alt="Dawn Collection editorial"
-                class="product-photo dawn-editorial-image"
+                alt="DON Collection editorial"
+                class="product-photo don-editorial-image"
                 data-full-image="_assets/_don_collection/12.jpeg"
-                data-product-name="DAWN COLLECTION"
+                data-product-name="DON COLLECTION"
                 loading="lazy"
             >
 
-            <div class="dawn-editorial-content">
+            <div class="don-editorial-content">
 
                 <p>HAUTE COUTURE MERCHANDISE PRESENTS</p>
 
-                <h2>THE DAWN <span>COLLECTION</span></h2>
+                <h2>THE DON <span>COLLECTION</span></h2>
 
-                <div class="dawn-divider"></div>
+                <div class="don-divider"></div>
 
-                <p class="dawn-tagline">
+                <p class="don-tagline">
                     A NEW DAY. A NEW EXPRESSION. THE SAME IDENTITY.
                 </p>
 
@@ -237,154 +512,206 @@ function displayDawnCollection() {
         </div>
 
 
-        <!-- SECOND IMAGE: SHOPPING DISPLAY -->
+        <!-- DON COLLECTION PRODUCTS -->
 
-        <div class="dawn-shopping">
+        <div class="don-shopping">
 
-            <div class="dawn-shopping-heading">
+            <div class="don-shopping-heading">
 
                 <p>02 / THE COLLECTION</p>
 
-                <h2>DISCOVER <span>DAWN</span></h2>
+                <h2>DISCOVER <span>DON</span></h2>
 
                 <p>DESIGNED TO MAKE A STATEMENT.</p>
 
             </div>
 
+            <div class="don-product-grid">
 
-            <article class="dawn-product-card">
+                ${mafia ? createDonCard(mafia) : ""}
 
-                <div class="dawn-product-image">
-
-                    <img
-                        src="${dawnProduct.image}"
-                        alt="${dawnProduct.name}"
-                        class="product-photo"
-                        data-full-image="${dawnProduct.image}"
-                        data-product-name="${dawnProduct.name}"
-                        loading="lazy"
-                    >
-
-                    <span class="dawn-product-label">
-                        NEW COLLECTION
-                    </span>
-
-                </div>
+            </div>
 
 
-                <div class="dawn-product-info">
+            <!-- DON T-SHIRTS -->
 
-                    <p class="product-message">
-                        ${dawnProduct.message}
-                    </p>
+            <div class="don-category-heading">
 
-                    <h3>${dawnProduct.name}</h3>
+                <p>03 / THE DON T-SHIRTS</p>
 
-                    <p class="product-price">
-                        R${dawnProduct.price.toFixed(2)}
-                    </p>
+                <h2>DON <span>T-SHIRTS</span></h2>
 
+                <p>THREE DESIGNS. ONE IDENTITY.</p>
 
-                    <!-- COLOUR STORAGE -->
+            </div>
 
-                    <select id="colour-${dawnProduct.id}" hidden>
-                        <option value="Black" selected>Black</option>
-                        <option value="White">White</option>
-                        <option value="Blue">Blue</option>
-                        <option value="Red">Red</option>
-                    </select>
+            <div class="don-product-grid">
+
+                ${tshirts.map(product => createDonCard(product)).join("")}
+
+            </div>
 
 
-                    <!-- SIZE STORAGE -->
+            <!-- DON CAPS -->
 
-                    <select id="size-${dawnProduct.id}" hidden>
-                        <option value="S">S</option>
-                        <option value="M" selected>M</option>
-                        <option value="L">L</option>
-                        <option value="XL">XL</option>
-                    </select>
+            <div class="don-category-heading">
 
+                <p>04 / THE ACCESSORIES</p>
 
-                    <span class="option-label">SELECT COLOUR</span>
+                <h2>DON <span>CAPS</span></h2>
 
-                    <div class="colour-options">
+                <p>PANEL CAPS</p>
 
-                        <button type="button"
-                            class="colour-option black selected"
-                            aria-label="Black"
-                            title="Black"
-                            onclick="selectProductColour(9, 'Black', this)">
-                        </button>
+                <div class="don-cap-description">
 
-                        <button type="button"
-                            class="colour-option white"
-                            aria-label="White"
-                            title="White"
-                            onclick="selectProductColour(9, 'White', this)">
-                        </button>
+                    Born from simplicity, defined by individuality.
+                    The 5-panel hat is more than an accessory; it is a
+                    statement of identity. Its timeless construction
+                    meets contemporary street culture, creating a
+                    piece that speaks through understated design.
 
-                        <button type="button"
-                            class="colour-option blue"
-                            aria-label="Blue"
-                            title="Blue"
-                            onclick="selectProductColour(9, 'Blue', this)">
-                        </button>
+                    <br><br>
 
-                        <button type="button"
-                            class="colour-option red"
-                            aria-label="Red"
-                            title="Red"
-                            onclick="selectProductColour(9, 'Red', this)">
-                        </button>
-
-                    </div>
-
-
-                    <span class="option-label">SELECT SIZE</span>
-
-                    <div class="size-options">
-
-                        ${["S", "M", "L", "XL"].map(size => `
-                            <button type="button"
-                                class="size-option ${size === "M" ? "selected" : ""}"
-                                onclick="selectProductSize(9, '${size}', this)">
-                                ${size}
-                            </button>
-                        `).join("")}
-
-                    </div>
-
-
-                    <label class="option-label" for="quantity-9">
-                        QUANTITY
-                    </label>
-
-                    <input
-                        class="quantity-input"
-                        type="number"
-                        id="quantity-9"
-                        value="1"
-                        min="1"
-                        max="10"
-                    >
-
-
-                    <button
-                        type="button"
-                        class="add-cart-btn"
-                        onclick="addToCart(9, this)">
-                        ADD TO CART
-                    </button>
+                    Crafted for those who appreciate the details,
+                    it represents confidence, creativity and
+                    effortless expression.
 
                 </div>
 
-            </article>
+                <p class="don-swipe-hint">
+                    SWIPE TO EXPLORE THE DESIGNS →
+                </p>
+
+            </div>
+
+           
+<div class="don-cap-gallery-wrapper">
+
+    <button
+        type="button"
+        class="don-cap-nav don-cap-prev"
+        onclick="moveDonCaps(-1)"
+        aria-label="Previous caps">
+        &#10094;
+    </button>
+
+    <div class="don-cap-gallery" id="donCapGallery">
+
+        ${caps.map(product => createDonCard(product)).join("")}
+
+    </div>
+
+    <button
+        type="button"
+        class="don-cap-nav don-cap-next"
+        onclick="moveDonCaps(1)"
+        aria-label="Next caps">
+        &#10095;
+    </button>
+
+</div>
+
 
         </div>
 
     `;
 
-    productGrid.insertAdjacentElement("afterend", dawnSection);
+    productGrid.insertAdjacentElement("afterend", donSection);
+
+
+    // ENABLE TOUCH SWIPING FOR FRONT AND BACK T-SHIRT IMAGES
+
+    donProducts
+        .filter(product => product.images && product.images.length > 1)
+        .forEach(product => {
+
+            const image = document.getElementById(`don-image-${product.id}`);
+
+            if (!image) return;
+
+            let touchStartX = 0;
+
+            image.addEventListener("touchstart", event => {
+                touchStartX = event.changedTouches[0].screenX;
+            }, { passive: true });
+
+            image.addEventListener("touchend", event => {
+
+                const touchEndX = event.changedTouches[0].screenX;
+                const difference = touchStartX - touchEndX;
+
+                if (Math.abs(difference) > 40) {
+                    changeDonImage(product.id, difference > 0 ? 1 : -1);
+                }
+
+            }, { passive: true });
+
+        });
+
+}
+
+// ======================================
+// DON CAPS - LEFT AND RIGHT NAVIGATION
+// ======================================
+
+function moveDonCaps(direction) {
+
+    const gallery = document.getElementById("donCapGallery");
+
+    if (!gallery) return;
+
+    const card = gallery.querySelector(".don-product-card");
+
+    if (!card) return;
+
+    const gap = 20;
+    const distance = card.offsetWidth + gap;
+
+    gallery.scrollBy({
+        left: direction * distance,
+        behavior: "smooth"
+    });
+
+}
+
+
+// ======================================
+// CHANGE DON PRODUCT IMAGE
+// ======================================
+
+function changeDonImage(productId, direction) {
+
+    const product = products.find(item => item.id === productId);
+
+    if (!product || !product.images || product.images.length < 2) return;
+
+    const image = document.getElementById(`don-image-${productId}`);
+
+    if (!image) return;
+
+    let currentIndex = Number(image.dataset.imageIndex || 0);
+
+    currentIndex += direction;
+
+    if (currentIndex >= product.images.length) {
+        currentIndex = 0;
+    }
+
+    if (currentIndex < 0) {
+        currentIndex = product.images.length - 1;
+    }
+
+    image.dataset.imageIndex = currentIndex;
+
+    image.src = product.images[currentIndex];
+    image.dataset.fullImage = product.images[currentIndex];
+
+    const count = document.getElementById(`don-count-${productId}`);
+
+    if (count) {
+        count.textContent =
+            `${String(currentIndex + 1).padStart(2, "0")} / ${String(product.images.length).padStart(2, "0")}`;
+    }
 
 }
 
@@ -518,7 +845,7 @@ function setupImageViewer() {
 
     if (!viewer || !closeButton) return;
 
-    // Works for existing products AND Dawn Collection images
+    // Works for existing products AND Don Collection images
 
     document.addEventListener("click", function(event) {
 
