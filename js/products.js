@@ -9,7 +9,7 @@ const products = [
         name: "COIN 2ND GEN",
         image: "_assets/_iterms/Coin T-shirt 2.jpeg",
         price: 200,
-        message: "THE VALUE OF YOUR DREAM"
+        message: "THE VALUE OF YOUR DREAM WILL BE DERTMINED"
     },
     {
         id: 2,
@@ -23,7 +23,7 @@ const products = [
         name: "COIN LOGO",
         image: "_assets/_iterms/Coin Logo T-shirt.jpeg",
         price: 250,
-        message: "GREATNESS BEGINS WITHIN"
+        message: "GREATNESS BEGINS WITHIN YOU AND YOUR VISION"
     },
     {
         id: 4,
@@ -51,7 +51,7 @@ const products = [
         name: "HAUTE COUTURE",
         image: "_assets/_iterms/Hauter Cautore T-shirt.jpeg",
         price: 180,
-        message: "BECOME THE VISION"
+        message: "BECOME THE VISION OF YOUR DREAMS"
     },
     {
         id: 8,
